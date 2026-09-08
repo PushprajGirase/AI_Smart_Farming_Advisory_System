@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Smart Farming Advisory System - Crop recommendations, pest detection, weather alerts, and market prices for Indian farmers">
+    <meta name="theme-color" content="#060b18">
+    <title>🌾 स्मार्ट खेती सलाहकार | Smart Farming Advisory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- ===== Login/Register Modal ===== -->
+    <div id="authModal" class="modal-overlay" style="display:none">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            
+            <!-- Login Tab -->
+            <div id="loginTab" class="auth-tab active-tab">
+                <div class="auth-header">
+                    <span class="auth-icon">🌾</span>
+                    <h2 data-i18n="auth_login_title">लॉगिन करें</h2>
+                    <p data-i18n="auth_login_desc">अपना खाता एक्सेस करें</p>
+                </div>
+                <form onsubmit="return handleLogin(event)">
+                    <div class="auth-field">
+                        <label data-i18n="auth_phone">📱 फोन नंबर</label>
+                        <input type="tel" id="loginPhone" placeholder="10 अंक का नंबर" required>
+                    </div>
+                    <div class="auth-field">
+                        <label data-i18n="auth_password">🔒 पासवर्ड</label>
+                        <input type="password" id="loginPassword" placeholder="पासवर्ड" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="loginBtn" data-i18n="auth_login_btn">🔑 लॉगिन करें</button>
+                </form>
+                <p class="auth-switch" data-i18n="auth_no_account">
+                    खाता नहीं है? <a href="#" onclick="showTab('register')">नया खाता बनाएं</a>
+                </p>
+            </div>
+
+            <!-- Register Tab -->
+            <div id="registerTab" class="auth-tab">
+                <div class="auth-header">
+                    <span class="auth-icon">🌱</span>
+                    <h2 data-i18n="auth_register_title">नया खाता</h2>
+                    <p data-i18n="auth_register_desc">मुफ्त खाता बनाएं</p>
+                </div>
+                <form onsubmit="return handleRegister(event)">
+                    <div class="auth-field">
+                        <label data-i18n="auth_name">👤 पूरा नाम</label>
+                        <input type="text" id="regName" placeholder="आपका नाम" required>
+                    </div>
+                    <div class="auth-field">
+                        <label data-i18n="auth_phone">📱 फोन नंबर</label>
+                        <input type="tel" id="regPhone" placeholder="10 अंक का नंबर" required>
+                    </div>
+                    <div class="auth-field">
+                        <label data-i18n="auth_email">📧 ईमेल (वैकल्पिक)</label>
+                        <input type="email" id="regEmail" placeholder="email@example.com">
+                    </div>
+                    <div class="auth-row">
+                        <div class="auth-field">
+                            <label data-i18n="auth_location">📍 शहर</label>
+                            <input type="text" id="regLocation" placeholder="शहर">
+                        </div>
+                        <div class="auth-field">
+                            <label data-i18n="auth_state">🏛️ राज्य</label>
+                            <select id="regState">
+                                <option value="Maharashtra">महाराष्ट्र</option>
+                                <option value="Uttar Pradesh">उत्तर प्रदेश</option>
+                                <option value="Madhya Pradesh">मध्य प्रदेश</option>
+                                <option value="Rajasthan">राजस्थान</option>
+                                <option value="Gujarat">गुजरात</option>
+                                <option value="Karnataka">कर्नाटक</option>
+                                <option value="Punjab">पंजाब</option>
+                                <option value="Tamil Nadu">तमिल नाडु</option>
+                                <option value="Other">अन्य</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label data-i18n="auth_password">🔒 पासवर्ड</label>
+                        <input type="password" id="regPassword" placeholder="कम से कम 4 अक्षर" required minlength="4">
+                    </div>
+                    <button type="submit" class="btn-primary" id="regBtn" data-i18n="auth_register_btn">✅ खाता बनाएं</button>
+                </form>
+                <p class="auth-switch" data-i18n="auth_has_account">
+                    पहले से खाता है? <a href="#" onclick="showTab('login')">लॉगिन करें</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Navigation ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <span class="nav-logo">🌾</span>
+            <span class="nav-title" data-i18n="nav_brand">स्मार्ट खेती सलाहकार</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-section="home" data-i18n="nav_home">🏠 होम</a>
+            <a href="#crop" class="nav-link" data-section="crop" data-i18n="nav_crop">🌱 फसल</a>
+            <a href="#pest" class="nav-link" data-section="pest" data-i18n="nav_pest">🐛 कीट</a>
+            <a href="#weather" class="nav-link" data-section="weather" data-i18n="nav_weather">🌤️ मौसम</a>
+            <a href="#market" class="nav-link" data-section="market" data-i18n="nav_market">💰 बाज़ार</a>
+            <a href="#report" class="nav-link" data-section="report" data-i18n="nav_report">📊 रिपोर्ट</a>
+        </div>
+        <div class="nav-actions">
+            <select id="languageSelect" class="lang-select" onchange="switchLanguage(this.value)">
+                <option value="hi">हिंदी</option>
+                <option value="en">English</option>
+                <option value="mr">मराठी</option>
+            </select>
+            <!-- Not logged in -->
+            <button id="authBtn" class="btn-auth" onclick="openAuthModal()" data-i18n="btn_login">🔑 लॉगिन</button>
+            <!-- Logged in (hidden by default) -->
+            <div id="userMenu" class="user-menu" style="display:none">
+                <span class="user-avatar" id="userAvatar">👤</span>
+                <span class="user-name" id="userName">—</span>
+                <button class="btn-logout" onclick="handleLogout()" title="Logout">⬅️</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== Hero / Home Section ===== -->
+    <section id="home" class="section hero-section active-section">
+        <div class="hero-content">
+            <div class="hero-badge">🤖 AI-Powered Agriculture</div>
+            <h1 class="hero-title" data-i18n="hero_title">
+                <span class="gradient-text">स्मार्ट खेती</span><br>
+                सलाहकार प्रणाली
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                AI की शक्ति से अपनी खेती को बेहतर बनाएं। फसल सलाह, कीट पहचान, मौसम अलर्ट और बाज़ार भाव — सब एक जगह।
+            </p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-number" data-counter="22">22+</span>
+                    <span class="stat-label" data-i18n="stat_crops">फसलें</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-counter="14">14+</span>
+                    <span class="stat-label" data-i18n="stat_pests">रोग पहचान</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-counter="95">95%</span>
+                    <span class="stat-label" data-i18n="stat_accuracy">सटीकता</span>
+                </div>
+            </div>
+            <div class="hero-cards">
+                <div class="feature-card" onclick="showSection('crop')">
+                    <div class="card-icon">🌾</div>
+                    <h3 data-i18n="card_crop_title">फसल सलाह</h3>
+                    <p data-i18n="card_crop_desc">मिट्टी और मौसम के अनुसार सर्वोत्तम फसल चुनें</p>
+                </div>
+                <div class="feature-card" onclick="showSection('pest')">
+                    <div class="card-icon">🐛</div>
+                    <h3 data-i18n="card_pest_title">कीट पहचान</h3>
+                    <p data-i18n="card_pest_desc">पत्ती की फोटो से रोग पहचानें और उपचार पाएं</p>
+                </div>
+                <div class="feature-card" onclick="showSection('weather')">
+                    <div class="card-icon">🌤️</div>
+                    <h3 data-i18n="card_weather_title">मौसम अलर्ट</h3>
+                    <p data-i18n="card_weather_desc">5 दिन का पूर्वानुमान और खेती सुझाव</p>
+                </div>
+                <div class="feature-card" onclick="showSection('market')">
+                    <div class="card-icon">💰</div>
+                    <h3 data-i18n="card_market_title">बाज़ार भाव</h3>
+                    <p data-i18n="card_market_desc">मंडी के ताज़ा भाव जानें</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- ===== Crop Recommendation Section ===== -->
+    <section id="crop" class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 data-i18n="section_crop_title">🌾 <span class="gradient-text">फसल सलाह</span> — Crop Recommendation</h2>
+                <p data-i18n="section_crop_desc">अपनी मिट्टी और मौसम की जानकारी दें, AI सबसे अच्छी फसल बताएगा</p>
+            </div>
+
+            <div class="crop-form-container">
+                <form id="cropForm" class="smart-form" onsubmit="return predictCrop(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nitrogen" data-i18n="label_n">🧪 नाइट्रोजन (N)</label>
+                            <input type="range" id="nitrogen" min="0" max="200" value="80" oninput="updateSliderValue('nitrogen')">
+                            <div class="range-info">
+                                <span>0</span>
+                                <span class="range-value" id="nitrogen-val">80</span>
+                                <span>200</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phosphorus" data-i18n="label_p">🧪 फॉस्फोरस (P)</label>
+                            <input type="range" id="phosphorus" min="0" max="200" value="45" oninput="updateSliderValue('phosphorus')">
+                            <div class="range-info">
+                                <span>0</span>
+                                <span class="range-value" id="phosphorus-val">45</span>
+                                <span>200</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="potassium" data-i18n="label_k">🧪 पोटैशियम (K)</label>
+                            <input type="range" id="potassium" min="0" max="300" value="40" oninput="updateSliderValue('potassium')">
+                            <div class="range-info">
+                                <span>0</span>
+                                <span class="range-value" id="potassium-val">40</span>
+                                <span>300</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="temperature" data-i18n="label_temp">🌡️ तापमान (°C)</label>
+                            <input type="range" id="temperature" min="-10" max="55" value="25" oninput="updateSliderValue('temperature')">
+                            <div class="range-info">
+                                <span>-10</span>
+                                <span class="range-value" id="temperature-val">25°C</span>
+                                <span>55</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="humidity" data-i18n="label_humidity">💧 नमी (%)</label>
+                            <input type="range" id="humidity" min="0" max="100" value="70" oninput="updateSliderValue('humidity')">
+                            <div class="range-info">
+                                <span>0</span>
+                                <span class="range-value" id="humidity-val">70%</span>
+                                <span>100</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ph" data-i18n="label_ph">⚗️ pH मान</label>
+                            <input type="range" id="ph" min="0" max="14" value="6.5" step="0.1" oninput="updateSliderValue('ph')">
+                            <div class="range-info">
+                                <span>0</span>
+                                <span class="range-value" id="ph-val">6.5</span>
+                                <span>14</span>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="rainfall" data-i18n="label_rainfall">🌧️ वर्षा (mm)</label>
+                            <input type="range" id="rainfall" min="0" max="500" value="200" oninput="updateSliderValue('rainfall')">
+                            <div class="range-info">
+                                <span>0</span>
+                                <span class="range-value" id="rainfall-val">200 mm</span>
+                                <span>500</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" id="cropBtn">
+                        <span class="btn-text" data-i18n="btn_crop">🌾 फसल सलाह लें</span>
+                        <span class="btn-loader" style="display:none">⏳ विश्लेषण हो रहा है...</span>
+                    </button>
+                </form>
+
+                <div id="cropResult" class="result-container" style="display:none">
+                    <h3 data-i18n="label_recommended">✅ अनुशंसित फसलें</h3>
+                    <div id="cropCards" class="result-cards"></div>
+                    <button class="btn-secondary btn-download-report" onclick="downloadCropReport()" style="margin-top:18px" data-i18n="btn_download_report">
+                        📥 रिपोर्ट डाउनलोड करें
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Pest Detection Section ===== -->
+    <section id="pest" class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 data-i18n="section_pest_title">🐛 <span class="gradient-text">कीट पहचान</span> — Pest Detection</h2>
+                <p data-i18n="section_pest_desc">पत्ती की फोटो अपलोड करें, AI रोग और उपचार बताएगा</p>
+            </div>
+
+            <div class="pest-container">
+                <div class="upload-zone" id="dropZone" onclick="document.getElementById('pestImage').click()">
+                    <div class="upload-icon">📷</div>
+                    <p class="upload-text" data-i18n="upload_text">फोटो यहां खींचें या क्लिक करें</p>
+                    <p class="upload-subtext">PNG, JPG, WEBP — अधिकतम 16MB</p>
+                    <input type="file" id="pestImage" accept="image/*" onchange="handleImageUpload(event)" style="display:none">
+                </div>
+                
+                <div id="imagePreview" class="image-preview" style="display:none">
+                    <img id="previewImg" src="" alt="Preview">
+                    <button class="btn-secondary" onclick="clearImage()" data-i18n="btn_clear_image">🗑️ दूसरी फोटो लें</button>
+                </div>
+                
+                <button class="btn-primary" id="pestBtn" onclick="detectPest()" style="display:none">
+                    <span class="btn-text" data-i18n="btn_detect">🔍 रोग पहचानें</span>
+                    <span class="btn-loader" style="display:none">⏳ विश्लेषण हो रहा है...</span>
+                </button>
+                
+                <div id="pestResult" class="result-container" style="display:none">
+                    <div class="pest-result-card">
+                        <div class="pest-header">
+                            <span class="pest-icon" id="pestIcon">🦠</span>
+                            <div>
+                                <h3 id="pestDisease">—</h3>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="pestConfidence" style="width:0%"></div>
+                                </div>
+                                <span class="confidence-text" id="pestConfText">0%</span>
+                            </div>
+                        </div>
+                        <div class="pest-treatment">
+                            <h4 data-i18n="treatment_label">💊 उपचार:</h4>
+                            <p id="pestTreatment">—</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Weather Section ===== -->
+    <section id="weather" class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 data-i18n="section_weather_title">🌤️ <span class="gradient-text">मौसम अलर्ट</span> — Weather Alerts</h2>
+                <p data-i18n="section_weather_desc">अपने शहर का मौसम और खेती सुझाव पाएं</p>
+            </div>
+
+            <div class="weather-container">
+                <!-- Quick City Buttons -->
+                <div class="quick-cities">
+                    <span class="quick-label" data-i18n="quick_cities">⚡ जल्दी चुनें:</span>
+                    <button class="city-chip" onclick="selectCity('Nashik')">नासिक</button>
+                    <button class="city-chip" onclick="selectCity('Pune')">पुणे</button>
+                    <button class="city-chip" onclick="selectCity('Mumbai')">मुंबई</button>
+                    <button class="city-chip" onclick="selectCity('Nagpur')">नागपुर</button>
+                    <button class="city-chip" onclick="selectCity('Aurangabad')">औरंगाबाद</button>
+                    <button class="city-chip" onclick="selectCity('Solapur')">सोलापुर</button>
+                    <button class="city-chip" onclick="selectCity('Kolhapur')">कोल्हापुर</button>
+                    <button class="city-chip" onclick="selectCity('Jalgaon')">जलगाँव</button>
+                    <button class="city-chip" onclick="selectCity('Lucknow')">लखनऊ</button>
+                    <button class="city-chip" onclick="selectCity('Jaipur')">जयपुर</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="cityInput" placeholder="शहर का नाम लिखें (जैसे Nashik, Pune)" value="Nashik" data-i18n-placeholder="search_city">
+                    <button class="btn-primary" onclick="getWeather()" data-i18n="btn_weather">
+                        🔍 मौसम देखें
+                    </button>
+                </div>
+
+                <div id="weatherResult" class="weather-result" style="display:none">
+                    <div class="weather-main">
+                        <div class="weather-temp">
+                            <span class="temp-icon" id="weatherIcon">☀️</span>
+                            <span class="temp-value" id="weatherTemp">--°C</span>
+                        </div>
+                        <div class="weather-info">
+                            <h3 id="weatherCity">—</h3>
+                            <p id="weatherDesc">—</p>
+                            <div class="weather-details">
+                                <span>💧 <span data-i18n="label_humidity_short">नमी</span>: <strong id="weatherHumidity">--%</strong></span>
+                                <span>💨 <span data-i18n="label_wind">हवा</span>: <strong id="weatherWind">-- km/h</strong></span>
+                                <span>🌡️ <span data-i18n="label_feels">अनुभव</span>: <strong id="weatherFeels">--°C</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="farming-tips" id="farmingTips"></div>
+                </div>
+
+                <div id="forecastResult" class="forecast-container" style="display:none">
+                    <h3 data-i18n="label_forecast">📅 5-दिन का पूर्वानुमान</h3>
+                    <div id="forecastCards" class="forecast-cards"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Market Prices Section ===== -->
+    <section id="market" class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 data-i18n="section_market_title">💰 <span class="gradient-text">बाज़ार भाव</span> — Market Prices</h2>
+                <p data-i18n="section_market_desc">मंडी के ताज़ा भाव जानें और सबसे अच्छा दाम पाएं</p>
+            </div>
+
+            <div class="market-container">
+                <div class="search-bar">
+                    <select id="cropSelect" class="crop-select">
+                        <option value="Onion" data-i18n="crop_onion">🧅 प्याज (Onion)</option>
+                        <option value="Tomato" data-i18n="crop_tomato">🍅 टमाटर (Tomato)</option>
+                        <option value="Potato" data-i18n="crop_potato">🥔 आलू (Potato)</option>
+                        <option value="Wheat" data-i18n="crop_wheat">🌾 गेहूं (Wheat)</option>
+                        <option value="Rice" data-i18n="crop_rice">🍚 चावल (Rice)</option>
+                        <option value="Soyabean" data-i18n="crop_soyabean">🫘 सोयाबीन (Soyabean)</option>
+                        <option value="Cotton" data-i18n="crop_cotton">🌿 कपास (Cotton)</option>
+                        <option value="Maize" data-i18n="crop_maize">🌽 मक्का (Maize)</option>
+                        <option value="Gram" data-i18n="crop_gram">🫘 चना (Gram)</option>
+                        <option value="Sugarcane" data-i18n="crop_sugarcane">🎋 गन्ना (Sugarcane)</option>
+                        <option value="Groundnut" data-i18n="crop_groundnut">🥜 मूंगफली (Groundnut)</option>
+                        <option value="Banana" data-i18n="crop_banana">🍌 केला (Banana)</option>
+                    </select>
+                    <button class="btn-primary" onclick="getMarketPrices()" data-i18n="btn_market">
+                        💰 भाव देखें
+                    </button>
+                </div>
+
+                <div id="marketResult" class="market-result" style="display:none">
+                    <div class="best-price-card" id="bestPriceCard">
+                        <div class="best-badge" data-i18n="best_price_badge">🏆 सबसे अच्छा भाव</div>
+                        <h3 id="bestMarket">—</h3>
+                        <p class="best-price" id="bestPrice">₹0</p>
+                        <p class="price-unit" data-i18n="per_quintal">प्रति क्विंटल</p>
+                    </div>
+                    
+                    <div class="price-table-container">
+                        <table class="price-table" id="priceTable">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="table_mandi">मंडी</th>
+                                    <th data-i18n="table_min">न्यूनतम ₹</th>
+                                    <th data-i18n="table_max">अधिकतम ₹</th>
+                                    <th data-i18n="table_model">मॉडल ₹</th>
+                                </tr>
+                            </thead>
+                            <tbody id="priceTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Report Section ===== -->
+    <section id="report" class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 data-i18n="section_report_title">📊 <span class="gradient-text">मेरी रिपोर्ट</span> — My Report</h2>
+                <p data-i18n="section_report_desc">अपनी सभी फसल सलाह की रिपोर्ट देखें और डाउनलोड करें</p>
+            </div>
+
+            <div class="report-container">
+                <div id="reportLoginPrompt" class="report-login-prompt">
+                    <span class="report-lock-icon">🔒</span>
+                    <h3 data-i18n="report_login_needed">रिपोर्ट देखने के लिए लॉगिन करें</h3>
+                    <p data-i18n="report_login_msg">लॉगिन करने के बाद आपकी सभी फसल सलाह की रिपोर्ट यहाँ दिखेगी</p>
+                    <button class="btn-primary" onclick="openAuthModal()" style="max-width:300px;margin:20px auto" data-i18n="btn_login">🔑 लॉगिन करें</button>
+                </div>
+
+                <div id="reportContent" style="display:none">
+                    <div class="report-header-card">
+                        <div class="report-user-info">
+                            <span class="report-user-icon">👨‍🌾</span>
+                            <div>
+                                <h3 id="reportUserName">—</h3>
+                                <p id="reportUserDetails">—</p>
+                            </div>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-primary" onclick="loadReport()" style="width:auto;padding:10px 22px;font-size:0.9rem" data-i18n="btn_refresh_report">🔄 रिपोर्ट अपडेट करें</button>
+                            <button class="btn-secondary" onclick="downloadFullReport()" data-i18n="btn_download_full_report">📥 पूरी रिपोर्ट डाउनलोड करें</button>
+                        </div>
+                    </div>
+
+                    <div id="reportEmpty" class="report-empty" style="display:none">
+                        <span>📋</span>
+                        <p data-i18n="report_empty">अभी तक कोई फसल सलाह नहीं ली। फसल सेक्शन में जाकर सलाह लें!</p>
+                        <button class="btn-primary" onclick="showSection('crop')" style="max-width:280px;margin:16px auto" data-i18n="btn_go_crop">🌾 फसल सलाह लें</button>
+                    </div>
+
+                    <div id="reportHistory" class="report-history"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p data-i18n="footer_title">🌾 स्मार्ट खेती सलाहकार — AI-Powered Smart Farming Advisory System</p>
+            <p class="footer-sub">Built with ❤️ for Indian Farmers | Hackathon 2024</p>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/venv
+/utils
+*.txt
+*.env
+/database
+*__pycache__
