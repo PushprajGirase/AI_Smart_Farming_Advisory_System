@@ -234,7 +234,7 @@ python train_pest_model.py
 python app.py
 ```
 
-The server will start at **http://localhost:5000**
+The server will start at http://localhost:5000/
 
 ```
 🌾 Initializing Smart Farming Advisory System...
