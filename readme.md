@@ -255,62 +255,6 @@ The server will start at **http://localhost:5000**
 gunicorn -w 4 -b 0.0.0.0:5000 "app:create_app()"
 ```
 
----
-
-## 📡 API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/` | API documentation & health overview |
-| `GET` | `/health` | Health check endpoint |
-| `POST` | `/api/crop/recommend` | Get crop recommendations from soil data |
-| `POST` | `/api/pest/detect` | Detect plant disease from leaf image |
-| `GET` | `/api/pest/diseases` | List all detectable disease classes |
-| `GET` | `/api/weather/{city}` | Current weather with farming tips |
-| `GET` | `/api/weather/{city}/forecast` | 5-day weather forecast |
-| `GET` | `/api/market/{crop}` | Live mandi price for a crop |
-| `GET` | `/api/market/all` | Prices for all major crops |
-| `POST` | `/api/auth/register` | Register new user |
-| `POST` | `/api/auth/login` | User login |
-
-### Example: Crop Recommendation Request
-
-```bash
-curl -X POST http://localhost:5000/api/crop/recommend \
-  -H "Content-Type: application/json" \
-  -d '{
-    "N": 80,
-    "P": 48,
-    "K": 40,
-    "temperature": 24,
-    "humidity": 82,
-    "ph": 6.5,
-    "rainfall": 230,
-    "language": "en"
-  }'
-```
-
-### Example Response
-
-```json
-{
-  "status": "success",
-  "recommendations": [
-    {
-      "crop": "rice",
-      "crop_local": "चावल",
-      "emoji": "🌾",
-      "confidence": 94.2,
-      "season": "Kharif",
-      "water_need": "High"
-    }
-  ]
-}
-```
-
-> **Tip:** Append `?language=en` to any endpoint for English responses. Default is Hindi (`hi`).
-
----
 
 ## 📈 Results & Conclusion
 
@@ -373,13 +317,13 @@ The following enhancements are planned for upcoming versions:
 
 | Field | Details |
 |---|---|
-| **Name** | *(Your Full Name)* |
+| **Name** | Pushpraj Udaysing Girase |
 | **Role** | AI/ML Developer & Backend Engineer |
 | **Project** | AI Smart Farming Advisory System |
-| **Institution / Organization** | *(Your College / Company Name)* |
-| **Email** | *(your.email@example.com)* |
+| **Institution / Organization** | Institude Management Research and Development  |
+| **Email** | pushprajgirase489@gmail.com |
 | **GitHub** | [github.com/your-username](https://github.com/your-username) |
-| **LinkedIn** | [linkedin.com/in/your-profile](https://linkedin.com/in/your-profile) |
+| **LinkedIn** | [linkedin.com/in/your-profile](https://www.linkedin.com/in/pushpraj-girase/) |
 
 </div>
 
