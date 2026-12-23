@@ -323,7 +323,7 @@ The following enhancements are planned for upcoming versions:
 | **Institution / Organization** | Institude Management Research and Development  |
 | **Email** | pushprajgirase489@gmail.com |
 | **GitHub** | https://github.com/PushprajGirase/AI_Smart_Farming_Advisory_System.git|
-| **LinkedIn** | [linkedin.com/in/your-profile](https://www.linkedin.com/in/pushpraj-girase/) |
+| **LinkedIn** | https://www.linkedin.com/in/pushpraj-girase/ |
 
 </div>
 
