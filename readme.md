@@ -1,11 +1,18 @@
 # 🌾 AI Smart Farming Advisory System
 
 <div align="center">
+  
+   <a href="https://ai-smart-farming-advisory-system.onrender.com"><b>🔗 Live Demo - Click Here</b></a>
+  
+</div>
+
+
+
+<div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=for-the-badge&logo=python)
 ![Flask](https://img.shields.io/badge/Flask-3.0.0-black?style=for-the-badge&logo=flask)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.15.0-orange?style=for-the-badge&logo=tensorflow)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.3.2-yellow?style=for-the-badge&logo=scikit-learn)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.8.0-yellow?style=for-the-badge&logo=scikit-learn)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 **An AI-powered advisory platform built for Indian farmers — delivering smart crop recommendations, pest/disease detection, real-time weather alerts, and market price intelligence.**
