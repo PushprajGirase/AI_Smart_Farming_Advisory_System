@@ -234,7 +234,7 @@ python train_pest_model.py
 python app.py
 ```
 
-The server will start at **http://localhost:5000**
+The server will start at http://localhost:5000/
 
 ```
 🌾 Initializing Smart Farming Advisory System...
@@ -322,8 +322,8 @@ The following enhancements are planned for upcoming versions:
 | **Project** | AI Smart Farming Advisory System |
 | **Institution / Organization** | Institude Management Research and Development  |
 | **Email** | pushprajgirase489@gmail.com |
-| **GitHub** | [github.com/your-username](https://github.com/your-username) |
-| **LinkedIn** | [linkedin.com/in/your-profile](https://www.linkedin.com/in/pushpraj-girase/) |
+| **GitHub** | https://github.com/PushprajGirase/AI_Smart_Farming_Advisory_System.git|
+| **LinkedIn** | https://www.linkedin.com/in/pushpraj-girase/ |
 
 </div>
 
